@@ -1,6 +1,5 @@
 const std = @import("std");
 const slurm = @import("root.zig");
-const slurm_allocator = slurm.slurm_allocator;
 
 pub const CStr = [*:0]const u8;
 pub const BitString = i64;
@@ -73,7 +72,7 @@ pub fn BitflagMethods(comptime T: type) type {
 
         pub fn jsonStringify(self: T, jw: anytype) !void {
             const backing_int: BackingInteger = @bitCast(self);
-            if (!slurm.common.numberHasValue(backing_int)) {
+            if (!numberHasValue(backing_int)) {
                 try jw.print("[]", .{});
                 return;
             }
