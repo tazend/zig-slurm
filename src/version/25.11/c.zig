@@ -224,7 +224,7 @@ pub extern fn slurmdb_destroy_report_assoc_rec(object: ?*anyopaque) void;
 pub extern fn slurmdb_destroy_report_user_rec(object: ?*anyopaque) void;
 pub extern fn slurmdb_destroy_report_cluster_rec(object: ?*anyopaque) void;
 pub extern fn slurmdb_destroy_user_cond(object: ?*anyopaque) void;
-pub extern fn slurmdb_destroy_account_cond(object: ?*anyopaque) void;
+pub extern fn slurmdb_destroy_account_cond(object: ?*slurm.db.Account.Filter) void;
 pub extern fn slurmdb_destroy_cluster_cond(object: ?*anyopaque) void;
 pub extern fn slurmdb_destroy_federation_cond(object: ?*anyopaque) void;
 pub extern fn slurmdb_destroy_tres_cond(object: ?*anyopaque) void;
