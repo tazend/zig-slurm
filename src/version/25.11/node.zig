@@ -239,9 +239,8 @@ pub const Node = extern struct {
     };
 
     pub const State = packed struct(u32) {
-        base: Base,
+        base: Base = .unknown,
         flags: Flags = .{},
-        _padding1: u4 = 0,
 
         pub const empty: State = .{ .base = .unknown };
         pub const none: State = @bitCast(@as(u32, NoValue.u32));
@@ -260,9 +259,10 @@ pub const Node = extern struct {
             mixed,
             future,
             _end,
+            _,
         };
 
-        pub const Flags = packed struct(u24) {
+        pub const Flags = packed struct(u28) {
             external: bool = false,
             reservation: bool = false,
             undrain: bool = false,
@@ -288,6 +288,7 @@ pub const Node = extern struct {
             power_drain: bool = false,
             dynamic_norm: bool = false,
             blocked: bool = false,
+            _padding1: u4 = 0,
 
             const _bf_methods = common.BitflagMethods(@This());
 
