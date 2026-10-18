@@ -80,3 +80,12 @@ pub fn remove(conn: *Connection, filter: User.Filter) !*List(CStr) {
     else
         return error.Generic;
 }
+
+pub fn modify(conn: *Connection, filter: *const User.Filter, changes: *const User) slurm.Error!*List(CStr) {
+    const data = c.slurmdb_users_modify(conn, @constCast(filter), @constCast(changes));
+    if (data) |d| {
+        return d;
+    } else {
+        return error.Generic;
+    }
+}
