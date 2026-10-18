@@ -22,6 +22,10 @@ pub const Account = extern struct {
         description_list: ?*List(CStr) = null,
         flags: db.Account.Flags = .{},
         organization_list: ?*List(CStr) = null,
+
+        pub fn deinit(self: *Filter) void {
+            c.slurmdb_destroy_account_cond(self);
+        }
     };
 
     pub const Flags = packed struct(c_uint) {
@@ -58,8 +62,8 @@ pub fn add(conn: *Connection, accounts: *List(*Account)) !void {
 
 pub const removeRaw = c.slurmdb_accounts_remove;
 
-pub fn remove(conn: *db.Connection, filter: db.Account.Filter) !*List(CStr) {
-    const data = removeRaw(conn, @constCast(&filter));
+pub fn remove(conn: *db.Connection, filter: *db.Account.Filter) !*List(CStr) {
+    const data = removeRaw(conn, filter);
     errdefer if (data) |d| d.deinit();
     try err.getError();
 
@@ -67,4 +71,13 @@ pub fn remove(conn: *db.Connection, filter: db.Account.Filter) !*List(CStr) {
         d
     else
         return error.Generic;
+}
+
+pub fn modify(conn: *Connection, filter: *const Account.Filter, changes: *const Account) slurm.Error!*List(CStr) {
+    const data = c.slurmdb_accounts_modify(conn, @constCast(filter), @constCast(changes));
+    if (data) |d| {
+        return d;
+    } else {
+        return error.Generic;
+    }
 }
