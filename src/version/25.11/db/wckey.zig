@@ -6,6 +6,9 @@ const NoValue = common.NoValue;
 const time_t = std.posix.time_t;
 const List = db.List;
 const Connection = db.Connection;
+const slurm = @import("../root.zig");
+const c = slurm.c;
+const checkRpc = @import("../error.zig").checkRpc;
 
 pub const WCKey = extern struct {
     accounting_list: ?*List(*db.Cluster.Accounting) = null,
@@ -30,3 +33,13 @@ pub const WCKey = extern struct {
         with_deleted: u16 = NoValue.u16,
     };
 };
+
+pub fn load(conn: *Connection, filter: WCKey.Filter) !*List(*WCKey) {
+    const data = c.slurmdb_wckeys_get(conn, @constCast(&filter));
+    if (data) |d| {
+        return d;
+    } else {
+        // TODO: Better error, this is just temporary.
+        return error.Generic;
+    }
+}
