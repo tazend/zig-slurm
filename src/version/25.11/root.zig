@@ -231,6 +231,7 @@ pub const JobFlags = packed struct(u64) {
     spread: bool = false,
     prefer_min_nodes: bool = false,
     kill_hurry: bool = false,
+    tres_str_calc: bool = false,
     sib_job_flush: bool = false,
     is_heterogenous: bool = false,
     ntasks_set: bool = false,
@@ -247,6 +248,7 @@ pub const JobFlags = packed struct(u64) {
     uses_default_account: bool = false,
     uses_default_partition: bool = false,
     uses_default_qos: bool = false,
+    uses_default_wckey: bool = false,
     dependent: bool = false,
     magnetic_reservation: bool = false,
     partition_assigned: bool = false,
@@ -264,7 +266,13 @@ pub const JobFlags = packed struct(u64) {
     spread_segments: bool = false,
     consolidate_segments: bool = false,
     expedited_requeue: bool = false,
-    _p: u20 = 0,
+    _p: u18 = 0,
+
+    const _bf_methods = common.BitflagMethods(@This());
+    pub const toStr = _bf_methods.toStr;
+    pub const jsonStringify = _bf_methods.jsonStringify;
+    pub const fromSlice = _bf_methods.fromSlice;
+    pub const toSlice = _bf_methods.toSlice;
 };
 
 pub const PartitionFlags = packed struct(u32) {
