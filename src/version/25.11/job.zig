@@ -848,10 +848,13 @@ pub const ProfileTypes = packed struct(u32) {
     _padding2: u27 = 0,
 
     pub const all: ProfileTypes = @bitCast(@as(u32, (1 << 32) - 1));
+    pub const no_value: ProfileTypes = @bitCast(@as(u32, common.NoValue.u32));
 
     const bf_methods = common.BitflagMethods(@This());
     pub const jsonStringify = bf_methods.jsonStringify;
     pub const toStr = bf_methods.toStr;
+    pub const fromSlice = bf_methods.fromSlice;
+    pub const toSlice = bf_methods.toSlice;
 };
 
 pub const MailFlags = packed struct(u16) {
@@ -885,7 +888,7 @@ pub const Oversubscription = enum(u16) {
     yes,
     user,
     mcs,
-    not_set = @as(u16, (1 << 16) - 2),
+    not_set = NoValue.u16,
 
     pub fn hasVal(self: Oversubscription) bool {
         return self != Oversubscription.not_set;
