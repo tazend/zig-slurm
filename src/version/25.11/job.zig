@@ -834,6 +834,7 @@ pub const SignalFlags = packed struct(u16) {
 
     _padding1: u2 = 0,
 
+    pub const no_value: SignalFlags = @bitCast(@as(u16, NoValue.u16));
     const bf_methods = common.BitflagMethods(@This());
     pub const fromSlice = bf_methods.fromSlice;
 };
@@ -872,9 +873,11 @@ pub const MailFlags = packed struct(u16) {
     _padding1: u6 = 0,
 
     pub const all: MailFlags = @bitCast(@as(u16, (1 << @typeInfo(MailFlags).@"struct".fields.len - 1) - 1));
+    pub const no_value: MailFlags = @bitCast(@as(u16, NoValue.u16));
 
     const bf_methods = common.BitflagMethods(@This());
     pub const jsonStringify = bf_methods.jsonStringify;
+    pub const fromSlice = bf_methods.fromSlice;
     pub const toStr = bf_methods.toStr;
 };
 

@@ -495,6 +495,7 @@ pub const TaskDistribution = packed struct(u32) {
     };
 
     const _bf_methods = common.BitflagMethods(@This());
+    pub const no_value: TaskDistribution = @bitCast(@as(u32, common.NoValue.u32));
     pub const toStr = _bf_methods.toStr;
     pub const jsonStringify = _bf_methods.jsonStringify;
     pub const fromSlice = _bf_methods.fromSlice;
