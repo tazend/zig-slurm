@@ -36,6 +36,7 @@ pub fn List(comptime T: type) type {
             *db.User => c.slurmdb_destroy_user_rec,
             *db.Association => c.slurmdb_destroy_assoc_rec,
             *db.Coordinator => c.slurmdb_destroy_coord_rec,
+            // TODO: This doesn't work
             CStr => xfree_ptr,
             else => @compileError("List destruction not implemented for: " ++ @typeName(T)),
         };
@@ -210,7 +211,7 @@ pub fn List(comptime T: type) type {
 }
 
 pub fn fromCStr(items: []const [:0]const u8) *List(CStr) {
-    var list: *List(CStr) = .init();
+    var list: *List(CStr) = .initNoDestroyItems();
     for (items) |*i| {
         list.append(i.ptr);
     }
