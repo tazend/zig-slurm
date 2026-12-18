@@ -15,7 +15,10 @@ fn submit() !u32 {
     ;
 
     defer testing.allocator.free(std.mem.span(desc.work_dir.?));
-    return try desc.submit();
+    var resp = try desc.submit();
+    defer resp.deinit();
+
+    return resp.step_id.job_id;
 }
 
 fn waitForState(id: u32, state: slurm.Job.State) !void {
@@ -164,7 +167,10 @@ test "hold/release" {
     ;
 
     defer testing.allocator.free(std.mem.span(desc.work_dir.?));
-    const id = try desc.submit();
+    var resp = try desc.submit();
+    defer resp.deinit();
+    const id = resp.step_id.job_id;
+
     try testing.expect(id > 0);
     defer slurm.job.cancel(id) catch {};
 
